@@ -1,20 +1,24 @@
 <?php
+require 'vendor/autoload.php';
+
+use Respect\Validation\Validator as v;
+
 if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     $name = $_POST['name'] ?? '';
     $email = $_POST['email'] ?? '';
     
     $errors = [];
     
-    // Валідація імені
-    if (empty(trim($name))) {
-        $errors[] = "Ім'я не може бути порожнім.";
+    try {
+        v::notEmpty()->setName('Ім\'я')->assert(trim($name));
+    } catch (\Respect\Validation\Exceptions\ValidationException $e) {
+        $errors[] = $e->getMessage();
     }
     
-    // Валідація email
-    if (empty($email)) {
-        $errors[] = "Email не може бути порожнім.";
-    } elseif (!filter_var($email, FILTER_VALIDATE_EMAIL)) {
-        $errors[] = "Некоректний формат email.";
+    try {
+        v::notEmpty()->email()->setName('Email')->assert($email);
+    } catch (\Respect\Validation\Exceptions\ValidationException $e) {
+        $errors[] = $e->getMessage();
     }
     
     if (!empty($errors)) {
