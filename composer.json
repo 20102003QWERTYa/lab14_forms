@@ -1,0 +1,11 @@
+{
+    "name": "lab/lab14_forms",
+    "description": "project",
+    "autoload": {
+        "psr-4": {
+            "Lab\\Lab14Forms\\": "src/"
+        }
+    },
+    "minimum-stability": "stable",
+    "require": {}
+}
